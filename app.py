@@ -37,6 +37,10 @@ def contratoMayorValor():
     contrato = collection.find_one(
         sort=[("Valor del Contrato", -1)]
     )
+
+    if contrato:
+        contrato["_id"] = str(contrato["_id"])
+
     return jsonify({"Contrato Mayor valor": contrato})
 
 @app.route('/api/cantidadContratosTipo')
